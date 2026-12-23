@@ -1,0 +1,9 @@
+name: Test Template
+description: template label merge test
+title: "Test title"
+labels: ["access"]
+body:
+  - type: input
+    id: username
+    attributes:
+      label: GitHub Username
