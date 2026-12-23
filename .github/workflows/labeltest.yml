@@ -1,9 +1,10 @@
-name: labeltest
+﻿name: labeltest
 on:
   issues:
-    types: [labeled]
+    types: [opened, labeled, unlabeled, transferred, assigned, edited, closed, reopened]
 jobs:
   j:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "LABEL=${{ github.event.label.name }} SENDER=${{ github.event.sender.login }} ISSUE=${{ github.event.issue.number }}" >> $GITHUB_STEP_SUMMARY
+      - run: |
+          echo "ACTION=${{ github.event.action }} LABEL=${{ github.event.label.name }} SENDER=${{ github.event.sender.login }} ISSUE=${{ github.event.issue.number }} LABELS=${{ join(github.event.issue.labels.*.name, ',') }} ASSIGNEE=${{ github.event.assignee.login }}" >> $GITHUB_STEP_SUMMARY
