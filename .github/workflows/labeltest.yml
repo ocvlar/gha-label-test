@@ -1,0 +1,9 @@
+name: labeltest
+on:
+  issues:
+    types: [labeled]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "LABEL=${{ github.event.label.name }} SENDER=${{ github.event.sender.login }} ISSUE=${{ github.event.issue.number }}" >> $GITHUB_STEP_SUMMARY
